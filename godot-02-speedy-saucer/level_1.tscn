@@ -3,16 +3,71 @@
 [ext_resource type="Texture2D" uid="uid://bvtw0uabb401f" path="res://purple.png" id="1_3hls8"]
 [ext_resource type="Script" uid="uid://dmw74wvt4wjbf" path="res://level.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://cw246hcbfnd6c" path="res://player.tscn" id="2_hbghi"]
+[ext_resource type="PackedScene" uid="uid://b3fs1yoxqnpub" path="res://maze.tscn" id="3_ihfcg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dnono"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_oatet"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_hjtkd"]
+font_size = 24
 
 [node name="Level1" type="Node2D" unique_id=1816964208]
 script = ExtResource("1_hn12h")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1788396142]
+[node name="Graphics" type="Node" parent="." unique_id=1524216639]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Graphics" unique_id=1064667438]
+layer = -10
+
+[node name="Background" type="TextureRect" parent="Graphics/CanvasLayer" unique_id=1788396142]
 z_index = -100
-offset_right = 1152.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_3hls8")
 stretch_mode = 1
 
-[node name="Player" parent="." unique_id=527543644 instance=ExtResource("2_hbghi")]
+[node name="StartLabel" type="Label" parent="Graphics" unique_id=1729219193]
+offset_left = 558.0
+offset_top = 130.0
+offset_right = 653.0
+offset_bottom = 175.0
+text = "START"
+label_settings = SubResource("LabelSettings_dnono")
+
+[node name="EndLabel" type="Label" parent="Graphics" unique_id=430518231]
+offset_left = 1111.0
+offset_top = -266.0
+offset_right = 1177.0
+offset_bottom = -221.0
+text = "END"
+label_settings = SubResource("LabelSettings_oatet")
+
+[node name="TutorialLabel" type="Label" parent="Graphics" unique_id=2064207102]
+offset_left = 50.0
+offset_top = 126.0
+offset_right = 733.0
+offset_bottom = 419.0
+text = "Rules:
+- Use arrow keys 
+or WASD to move
+- Go from the start
+ to the end.
+- You will go back to the start
+ if you go outside of the maze!
+"
+label_settings = SubResource("LabelSettings_hjtkd")
+
+[node name="Maze" parent="." unique_id=848771886 instance=ExtResource("3_ihfcg")]
+z_index = -50
 position = Vector2(584, 319)
+
+[node name="Player" parent="." unique_id=527543644 instance=ExtResource("2_hbghi")]
+position = Vector2(607, 213)
+
+[connection signal="body_exited" from="Maze" to="." method="_on_maze_body_exited"]
