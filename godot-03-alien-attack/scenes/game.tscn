@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dx4dd04yxhdli"]
+
+[ext_resource type="Texture2D" uid="uid://cjgf5otktn7cf" path="res://assets/textures/bg.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://t1spkra6w3ha" path="res://scenes/player.tscn" id="2_yqjtg"]
+
+[node name="Game" type="Node" unique_id=1520159650]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1974217413]
+offset_right = 1282.0
+offset_bottom = 724.0
+texture = ExtResource("1_uwrxv")
+stretch_mode = 1
+
+[node name="Player" parent="." unique_id=1121669894 instance=ExtResource("2_yqjtg")]
+position = Vector2(50, 224)
