@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @export var speed: float = 300.0
+@export var rocket_container: Node
+
 const ROCKET_SCENE: PackedScene = preload("res://scenes/rocket.tscn")
 
 func _process(_delta):
@@ -17,7 +19,7 @@ func _physics_process(_delta):
 	
 	
 func shoot():	
-	var rocket := ROCKET_SCENE.instantiate()
+	var rocket := ROCKET_SCENE.instantiate()	
+	rocket_container.add_child(rocket)
 	rocket.global_position = global_position + Vector2(80, 0)
-	get_parent().add_child(rocket)
 	

@@ -18,3 +18,8 @@ texture = ExtResource("1_3341w")
 position = Vector2(3, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_3341w")
+
+[node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=413396407]
+position = Vector2(-21, 0)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
