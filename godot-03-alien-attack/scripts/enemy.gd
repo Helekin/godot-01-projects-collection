@@ -1,9 +1,13 @@
 extends Area2D
 
-@export var speed: float = 300.0
+@export var speed: float = 400.0
 
 func _physics_process(delta):
 	global_position.x -= speed * delta
 
 func die():
 	queue_free()
+
+func _on_body_entered(body):
+	body.take_damage()
+	die()

@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dx4dd04yxhdli"]
 
+[ext_resource type="Script" uid="uid://kn2wrcrh43r4" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://cjgf5otktn7cf" path="res://assets/textures/bg.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://t1spkra6w3ha" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://cphxiu6h78sro" path="res://scenes/enemy_spawner.tscn" id="3_lnu2h"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(65, 857)
+
 [node name="Game" type="Node" unique_id=1520159650]
+script = ExtResource("1_lbhrr")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1974217413]
 offset_right = 1282.0
@@ -20,3 +25,15 @@ rocket_container = NodePath("../RocketContainer")
 
 [node name="EnemySpawner" parent="." unique_id=827466422 node_paths=PackedStringArray("enemy_container") instance=ExtResource("3_lnu2h")]
 enemy_container = NodePath(".")
+
+[node name="Deathzone" type="Area2D" parent="." unique_id=753655543]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deathzone" unique_id=2071376393]
+position = Vector2(-161.5, 361.5)
+shape = SubResource("RectangleShape2D_iywne")
+
+[connection signal="took_damage" from="Player" to="." method="_on_player_took_damage"]
+[connection signal="enemy_spawned" from="EnemySpawner" to="." method="_on_enemy_spawner_enemy_spawned"]
+[connection signal="area_entered" from="Deathzone" to="." method="_on_deathzone_area_entered"]

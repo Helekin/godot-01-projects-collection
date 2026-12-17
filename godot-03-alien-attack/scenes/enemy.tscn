@@ -11,6 +11,8 @@ height = 130.0
 radius = 13.0
 
 [node name="Enemy" type="Area2D" unique_id=292130276]
+collision_layer = 2
+collision_mask = 13
 script = ExtResource("1_md0e3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2052671414]
@@ -29,3 +31,5 @@ shape = SubResource("CircleShape2D_dnono")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1725935749]
 position = Vector2(9, 31)
 shape = SubResource("CircleShape2D_dnono")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

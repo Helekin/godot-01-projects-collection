@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal took_damage
+
 @export var speed: float = 300.0
 @export var rocket_container: Node
 
@@ -22,4 +24,9 @@ func shoot():
 	var rocket := ROCKET_SCENE.instantiate()	
 	rocket_container.add_child(rocket)
 	rocket.global_position = global_position + Vector2(80, 0)
-	
+
+func take_damage():
+	emit_signal("took_damage")
+
+func die():
+	queue_free()
