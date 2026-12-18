@@ -1,13 +1,17 @@
 extends Area2D
 
-@export var speed: float = 400.0
+signal died
 
-func _physics_process(delta):
+@export var speed: float = 500.0
+
+func _physics_process(delta: float) -> void:
 	global_position.x -= speed * delta
 
-func die():
+func die() -> void:
+	died.emit()
 	queue_free()
 
-func _on_body_entered(body):
-	body.take_damage()
+func _on_body_entered(body: Node2D) -> void:
+	if(body.has_method("take_damage")):
+		body.take_damage()
 	die()

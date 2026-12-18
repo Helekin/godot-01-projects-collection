@@ -15,4 +15,4 @@ func spawn_enemy():
 	var enemy = ENEMY_SCENE.instantiate()
 	enemy_container.add_child(enemy)
 	enemy.global_position = spawn_points.pick_random().global_position	
-	emit_signal("enemy_spawned", enemy)
+	enemy_spawned.emit(enemy)
